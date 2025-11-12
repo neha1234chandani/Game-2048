@@ -1,0 +1,15 @@
+.game-info {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.game-info h2 {
+  color: #776e65;
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+.game-info p {
+  color: #776e65;
+  font-size: 1.1rem;
+}
