@@ -6,10 +6,54 @@
 .game-info h2 {
   color: #776e65;
   font-size: 2rem;
-  margin-bottom: 10px;
+  margin-bottom: 15px;
+}
+
+.scores {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-bottom: 15px;
+}
+
+.score-box {
+  background-color: #bbada0;
+  padding: 10px 20px;
+  border-radius: 5px;
+  min-width: 80px;
+}
+
+.score-label {
+  color: #eee4da;
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.score-value {
+  color: white;
+  font-size: 1.5rem;
+  font-weight: bold;
+}
+
+.reset-btn {
+  background-color: #8f7a66;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-bottom: 15px;
+  transition: background-color 0.2s;
+}
+
+.reset-btn:hover {
+  background-color: #9f8a76;
 }
 
 .game-info p {
   color: #776e65;
-  font-size: 1.1rem;
+  font-size: 1rem;
+  margin: 0;
 }
