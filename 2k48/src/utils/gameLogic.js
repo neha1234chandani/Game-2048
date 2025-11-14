@@ -1,4 +1,3 @@
-// Game logic utilities for 2048
 
 export const initialGrid = () => Array(4).fill().map(() => Array(4).fill(0));
 
@@ -24,7 +23,10 @@ export const moveLeft = (grid) => {
     totalScore += result.score;
     return result.row;
   });
-  return { grid: newGrid, totalScore };
+  
+  const hasChanged = JSON.stringify(grid) !== JSON.stringify(newGrid);
+  
+  return { grid: newGrid, totalScore, hasChanged };
 };
 
 export const reverseRow = (row) => [...row].reverse();
@@ -49,13 +51,13 @@ export const addRandomTile = (grid) => {
 export const moveRight = (grid) => {
   const reversed = reverseRows(grid);
   const result = moveLeft(reversed);
-  return { grid: reverseRows(result.grid), totalScore: result.totalScore };
+  return { grid: reverseRows(result.grid), totalScore: result.totalScore, hasChanged: result.hasChanged };
 };
 
 export const moveUp = (grid) => {
   const transposed = transposeGrid(grid);
   const result = moveLeft(transposed);
-  return { grid: transposeGrid(result.grid), totalScore: result.totalScore };
+  return { grid: transposeGrid(result.grid), totalScore: result.totalScore, hasChanged: result.hasChanged };
 };
 
 export const moveDown = (grid) => {
@@ -63,7 +65,33 @@ export const moveDown = (grid) => {
   const reversed = reverseRows(transposed);
   const result = moveLeft(reversed);
   const finalGrid = transposeGrid(reverseRows(result.grid));
-  return { grid: finalGrid, totalScore: result.totalScore };
+  return { grid: finalGrid, totalScore: result.totalScore, hasChanged: result.hasChanged };
 };
 
 export const countZeros = (grid) => grid.flat().filter(cell => cell === 0).length;
+
+export const hasWon = (grid) => {
+  return grid.flat().some(cell => cell >= 2048);
+};
+
+export const canMove = (grid) => {
+  if (countZeros(grid) > 0) return true;
+  
+  for (let i = 0; i < 4; i++) {
+    for (let j = 0; j < 3; j++) {
+      if (grid[i][j] === grid[i][j + 1]) return true;
+    }
+  }
+  
+  for (let i = 0; i < 3; i++) {
+    for (let j = 0; j < 4; j++) {
+      if (grid[i][j] === grid[i + 1][j]) return true;
+    }
+  }
+  
+  return false;
+};
+
+export const isGameOver = (grid) => {
+  return !canMove(grid);
+};

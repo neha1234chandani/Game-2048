@@ -1,19 +1,126 @@
-.grid {
-  display: grid;
-  grid-template-columns: repeat(4, 60px);
-  gap: 8px;
+.game-container {
+  display: flex;
+  justify-content: center;
   margin-top: 20px;
 }
 
+.grid-container {
+  position: relative;
+  background-color: #bbada0;
+  border-radius: 6px;
+  padding: 15px;
+  width: 325px;
+  height: 325px;
+}
+
+.grid-background {
+  display: grid;
+  grid-template-columns: repeat(4, 70px);
+  grid-template-rows: repeat(4, 70px);
+  gap: 15px;
+}
+
+.grid-cell {
+  background-color: rgba(238, 228, 218, 0.35);
+  border-radius: 3px;
+}
+
+.tile-container {
+  position: absolute;
+  top: 15px;
+  left: 15px;
+}
+
 .cell {
-  width: 60px;
-  height: 60px;
-  background-color: #fafafa;
+  position: absolute;
+  width: 70px;
+  height: 70px;
   display: flex;
   align-items: center;
   justify-content: center;
   font-weight: bold;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  font-size: 18px;
+  border-radius: 3px;
+  font-size: 32px;
+  transition: all 0.15s ease-in-out;
+  animation: appear 0.2s ease-in-out;
+}
+
+@keyframes appear {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Tile colors based on value */
+.tile-2 {
+  background-color: #eee4da;
+  color: #776e65;
+}
+
+.tile-4 {
+  background-color: #ede0c8;
+  color: #776e65;
+}
+
+.tile-8 {
+  background-color: #f2b179;
+  color: #f9f6f2;
+}
+
+.tile-16 {
+  background-color: #f59563;
+  color: #f9f6f2;
+}
+
+.tile-32 {
+  background-color: #f67c5f;
+  color: #f9f6f2;
+}
+
+.tile-64 {
+  background-color: #f65e3b;
+  color: #f9f6f2;
+}
+
+.tile-128 {
+  background-color: #edcf72;
+  color: #f9f6f2;
+  font-size: 28px;
+}
+
+.tile-256 {
+  background-color: #edcc61;
+  color: #f9f6f2;
+  font-size: 28px;
+}
+
+.tile-512 {
+  background-color: #edc850;
+  color: #f9f6f2;
+  font-size: 28px;
+}
+
+.tile-1024 {
+  background-color: #edc53f;
+  color: #f9f6f2;
+  font-size: 24px;
+}
+
+.tile-2048 {
+  background-color: #edc22e;
+  color: #f9f6f2;
+  font-size: 24px;
+  box-shadow: 0 0 30px 10px rgba(243, 215, 116, 0.4);
+}
+
+/* Higher tiles */
+.cell[class*="tile-"]:not(.tile-2):not(.tile-4):not(.tile-8):not(.tile-16):not(.tile-32):not(.tile-64):not(.tile-128):not(.tile-256):not(.tile-512):not(.tile-1024):not(.tile-2048) {
+  background-color: #3c3a32;
+  color: #f9f6f2;
+  font-size: 20px;
 }

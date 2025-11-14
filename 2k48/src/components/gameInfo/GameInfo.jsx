@@ -5,7 +5,6 @@ import './GameInfo.css';
 const GameInfo = ({ grid, score, bestScore, onReset }) => {
   return (
     <div className="game-info">
-      <h2>2048</h2>
       <div className="scores">
         <div className="score-box">
           <div className="score-label">SCORE</div>

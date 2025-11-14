@@ -3,23 +3,30 @@ import { useGame } from '../../hooks/useGame';
 import Grid from './Grid';
 import Controls from '../controls/Controls';
 import GameInfo from '../gameInfo/GameInfo';
+import GameModal from '../gameModal/GameModal';
 
 const GridGame = () => {
   const {
     grid,
     score,
     bestScore,
+    gameWon,
+    gameOver,
     handleLeft,
     handleRight,
     handleUp,
     handleDown,
-    handleAddRandom,
-    resetGame
+    resetGame,
+    continueGame
   } = useGame();
   
 
   useEffect(() => {
     const handleKeyPress = (e) => {
+      if (gameOver || gameWon) return;
+      
+      e.preventDefault(); 
+      
       switch (e.key) {
         case 'ArrowLeft':
           handleLeft();
@@ -41,7 +48,7 @@ const GridGame = () => {
     return () => {
       window.removeEventListener('keydown', handleKeyPress);
     };
-  }, [handleLeft, handleRight, handleUp, handleDown]);
+  }, [handleLeft, handleRight, handleUp, handleDown, gameOver, gameWon]);
 
   return (
     <>
@@ -57,7 +64,18 @@ const GridGame = () => {
         onRight={handleRight}
         onUp={handleUp}
         onDown={handleDown}
-        onAddRandom={handleAddRandom}
+        disabled={gameOver || gameWon}
+      />
+      <GameModal 
+        isVisible={gameWon}
+        type="win"
+        onRestart={resetGame}
+        onContinue={continueGame}
+      />
+      <GameModal 
+        isVisible={gameOver}
+        type="gameOver"
+        onRestart={resetGame}
       />
     </>
   );
